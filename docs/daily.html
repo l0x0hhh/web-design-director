@@ -1,0 +1,101 @@
+<!doctype html>
+<!-- 日常花市案例，把价格、送达时段和花篮放到同一页。 -->
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>今日花市 · Floraison</title>
+  <link rel="stylesheet" href="daily.css">
+  <script defer src="switch.js"></script>
+  <script defer src="daily.js"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap top">
+      <a class="brand" href="daily.html" lang="fr">
+        <svg viewBox="0 0 60 60" aria-hidden="true" fill="#ffda47">
+          <path d="M30 12C36-6 52 4 44 19C62 11 65 34 48 33C64 43 48 58 39 44C42 63 20 62 23 45C9 60-3 40 13 34C-6 32 1 12 16 20C7 4 26-3 30 12Z"/>
+          <g fill="none" stroke="currentColor" stroke-width="3.3" stroke-linecap="round">
+            <path d="M25 23v4m10-4v4m-15 6q10 13 20 0"/>
+          </g>
+        </svg>
+        Floraison
+      </a>
+      <button type="button" id="basket" aria-haspopup="dialog">
+        <svg aria-hidden="true" viewBox="0 0 24 24" class="icon">
+          <path d="M2 9h20M8 9l3-6m5 6-3-6M3 9l2 10q.3 1.5 2 1.5h10q1.7 0 2-1.5l2-10M10 13v4m4-4v4"/>
+        </svg>
+        花篮 <span id="count">0</span>
+      </button>
+      <button type="button" data-switch>切换案例 ↗</button>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="headline">
+      <svg class="rays" viewBox="0 0 64 72" aria-hidden="true">
+        <path d="M57 32Q53 15 42 7M40 45Q19 32 9 34M36 60L15 65" fill="none" stroke="#ffbb29" stroke-width="8" stroke-linecap="round"/>
+      </svg>
+      <h1>今天，<span>买点花<svg aria-hidden="true" viewBox="0 0 260 20">
+        <path d="M3 14C79 0 184-6 257 11Q261 16 255 16C158 8 98 9 5 20Q0 21 3 14Z" fill="#ffcf38"/>
+      </svg></span>。</h1>
+      <svg class="tulip" viewBox="0 0 115 132" aria-hidden="true">
+        <path d="M74 56Q64 107 24 126" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
+        <path d="M43 117Q43 66 6 59Q12 106 43 117M44 116Q71 78 105 93Q84 120 44 116" fill="currentColor"/>
+        <path d="M79 71C51 73 45 39 57 12Q67 17 73 33Q83 9 93 6Q98 16 96 34Q107 22 113 24Q113 66 79 71" fill="#ff958f"/>
+        <path d="M62 31Q60 46 68 53" fill="none" stroke="#ffd8bf" stroke-width="5" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div class="toolbar">
+      <div id="budgets" role="group" aria-label="按每束预算筛选">
+        <button type="button" data-price="all" aria-pressed="true">全部花束</button>
+        <button type="button" data-price="low" aria-pressed="false">¥60 以内</button>
+        <button type="button" data-price="high" aria-pressed="false">超过 ¥60</button>
+      </div>
+      <label class="delivery">
+        <svg viewBox="0 0 24 24" class="icon" aria-hidden="true">
+          <path d="M2 17V5h13v12M2 17h2m5 0h6m5 0h2v-5l-3-4h-4m0 4h7"/><circle cx="6.5" cy="17" r="2.5"/><circle cx="17.5" cy="17" r="2.5"/>
+        </svg>
+        <select id="slot" aria-label="送达时段">
+          <option>今天 14:00–17:00 送达</option>
+          <option>今天 17:00–20:00 送达</option>
+          <option>明天 09:00–12:00 送达</option>
+        </select>
+        <svg viewBox="0 0 24 24" class="chevron icon" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg>
+      </label>
+    </div>
+    <section id="flowers" aria-label="今日花束"></section>
+    <div id="notice" role="status" class="sr-only"></div>
+  </main>
+
+  <template id="flower">
+    <article>
+      <div class="photo" role="img"></div>
+      <div class="caption">
+        <h2></h2>
+        <p class="variety"></p>
+        <strong class="price"></strong>
+        <div class="quantity">
+          <button type="button" class="minus" data-change="-1" hidden>−</button>
+          <span class="amount" hidden></span>
+          <button type="button" class="plus" data-change="1">+</button>
+        </div>
+      </div>
+    </article>
+  </template>
+
+  <dialog id="order" aria-labelledby="order-title">
+    <div class="dialog-top">
+      <h2 id="order-title">我的花篮</h2>
+      <button type="button" id="close" aria-label="关闭花篮">×</button>
+    </div>
+    <p id="empty">花篮还是空的，去挑一束喜欢的花吧。</p>
+    <section id="selection" aria-label="已选花束"></section>
+    <div id="receipt" hidden>
+      <p id="arrival"></p>
+      <p class="sum"><span id="total-count"></span><strong id="total"></strong></p>
+      <small>演示预览 · 花束、价格和送达时段均为示例</small>
+    </div>
+    <button type="button" id="continue">继续选花</button>
+  </dialog>
+</body>
+</html>

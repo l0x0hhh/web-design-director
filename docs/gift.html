@@ -1,0 +1,79 @@
+<!doctype html>
+<!-- 法式花礼案例，把赠言和落款排成一张可预览的花卡。 -->
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Pour toi · Floraison 花礼</title>
+  <link rel="stylesheet" href="gift.css">
+  <script src="switch.js" defer></script>
+  <script src="gift.js" defer></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="gift.html" lang="fr">Floraison</a>
+    <nav aria-label="花店">
+      <button data-open="bouquet">本季花礼</button>
+      <button data-open="letter">随花卡片</button>
+      <button data-open="delivery">配送说明</button>
+    </nav>
+    <button data-switch>切换案例 ↗</button>
+  </header>
+  <main>
+    <img class="scene" src="assets/roses.jpg" alt="暖阳下，粉色芍药和庭园玫瑰用裸粉色丝带扎成花束">
+    <section aria-labelledby="name">
+      <svg class="sprig" aria-hidden="true" viewBox="0 0 100 64" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6">
+        <path d="M6 58Q31 49 58 24M26 48Q36 24 20 16Q15 30 26 48M31 45Q49 37 64 47Q46 55 31 45M44 36Q45 24 38 18T33 5Q46 9 44 36M52 30Q64 37 73 33Q63 28 52 30"/>
+        <path d="M57 26Q47 21 51 8Q60 7 63 11Q73 0 78 6L83 9Q94 10 91 17Q91 25 76 24Q68 34 57 26ZM57 26Q62 12 83 9M63 11Q57 17 57 26M57 26Q68 19 76 24M61 22L75 17"/>
+      </svg>
+      <h1 id="name" lang="fr">Pour toi</h1>
+      <p class="title">给你，一捧春天。</p>
+      <p class="details">庭园玫瑰与芍药<span>¥328</span></p>
+      <button class="primary" data-open="letter">
+        <svg width="21" height="18" viewBox="0 0 24 20" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true">
+          <rect x="1" y="2" width="22" height="16" rx="1"/><path d="m1 3 11 9L23 3"/>
+        </svg>写一张随花卡片
+      </button>
+      <button class="more" data-open="bouquet">查看花束详情 <span>↗</span></button>
+    </section>
+  </main>
+  <footer><button data-open="bouquet">本季花礼</button><button data-open="delivery">配送说明</button></footer>
+  <dialog id="letter" aria-labelledby="letter-title">
+    <button class="close" aria-label="关闭">×</button>
+    <h2 id="letter-title">随花卡片</h2>
+    <form id="editor">
+      <label for="message">想对收花的人说什么？</label>
+      <textarea id="message" maxlength="80" rows="4" placeholder="写下你的祝福…" required></textarea>
+      <div class="phrases">
+        <button type="button">生日快乐</button><button type="button">纪念日</button><button type="button">想念</button>
+      </div>
+      <label for="sender">落款（选填）</label>
+      <input id="sender" maxlength="18" placeholder="你的名字">
+      <button class="primary">预览卡片 →</button>
+    </form>
+    <div id="preview" hidden>
+      <article>
+        <em>Pour toi</em>
+        <p id="words"></p>
+        <p id="signature"></p>
+      </article>
+      <button class="primary" id="edit">继续编辑</button>
+      <small>演示预览 · 内容仅在当前页面保留</small>
+    </div>
+  </dialog>
+  <dialog id="bouquet" aria-labelledby="bouquet-title">
+    <button class="close" aria-label="关闭">×</button>
+    <h2 id="bouquet-title">Pour toi · ¥328</h2>
+    <img class="sample" src="assets/roses.jpg" alt="芍药与庭园玫瑰花束全貌">
+    <p>庭园玫瑰、粉芍药与白色小花，手工绑扎，配柔粉丝带。花束直径约 35 厘米，附赠一张花卡。</p>
+    <button class="primary" data-open="letter">写一张随花卡片 →</button>
+  </dialog>
+  <dialog id="delivery" aria-labelledby="delivery-title">
+    <button class="close" aria-label="关闭">×</button>
+    <h2 id="delivery-title">配送说明</h2>
+    <p>市区配送分上午 9–12 点、下午 2–6 点两个时段。花礼请提前一天预订，节日请提前三天。</p>
+    <p>送达后取下保水棉，斜剪花茎，插入清水中，放在阴凉通风处。</p>
+    <small>花店演示 · 配送信息为示例</small>
+  </dialog>
+</body>
+</html>

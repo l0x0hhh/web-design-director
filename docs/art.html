@@ -1,0 +1,64 @@
+<!doctype html>
+<!-- 作品页用同一张原图呈现花材局部和完整构图。 -->
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Éclat 灼 · Floraison 花艺作品</title>
+  <link rel="stylesheet" href="art.css">
+  <script defer src="switch.js"></script>
+  <script defer src="art.js"></script>
+</head>
+<body>
+  <header>
+    <a href="art.html" class="brand" aria-label="Floraison">
+      <svg width="32" height="32" viewBox="-20 -20 40 40" fill="currentColor" aria-hidden="true">
+        <ellipse ry="20" rx="4"/><ellipse rx="20" ry="4"/>
+        <ellipse ry="20" rx="4" transform="rotate(45)"/><ellipse rx="20" ry="4" transform="rotate(45)"/>
+      </svg>
+      FLORAISON
+    </a>
+    <nav><button id="open-info">作品资料 <span>＋</span></button><button data-switch>切换案例 ↗</button></nav>
+  </header>
+  <main>
+    <section class="label">
+      <p class="series">器花系列　/　N° 01</p>
+      <h1 lang="fr">Éclat</h1>
+      <p class="chinese">灼</p>
+      <p class="materials">红掌、山归来、叶兰<br>黑陶器　·　高 68 cm</p>
+      <p class="price">¥ 1,280</p>
+    </section>
+    <button id="piece" data-view="full" aria-label="放大当前画面">
+      <img src="assets/flame.jpg" alt="四朵朱红色红掌，沿弯曲的枝条向上伸展，底座为粗粝黑陶器。">
+      <span class="expand" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.5">
+          <path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/>
+        </svg>
+      </span>
+    </button>
+    <div class="views" role="group" aria-label="切换作品视角">
+      <button data-view="full" aria-pressed="true">全貌</button>
+      <button data-view="petal" aria-pressed="false">花面</button>
+      <button data-view="leaf" aria-pressed="false">枝叶</button>
+    </div>
+  </main>
+  <dialog id="detail" aria-label="放大查看">
+    <button class="close" aria-label="关闭">×</button>
+    <div id="detail-frame" data-view="full">
+      <img src="assets/flame.jpg" alt="灼 · 器花作品放大细节">
+    </div>
+  </dialog>
+  <dialog id="info" aria-labelledby="info-title">
+    <button class="close" aria-label="关闭">×</button>
+    <h2 id="info-title">Éclat　灼</h2>
+    <p>四朵红掌沿山归来的枝条向上错落展开。最下方的一朵向下回望，靠近黑陶的粗糙边缘。</p>
+    <dl>
+      <dt>花材</dt><dd>红掌、山归来、叶兰</dd>
+      <dt>尺度</dt><dd>宽 54 × 高 68 厘米（含器）</dd>
+      <dt>陈列</dt><dd>适合端景台，留出侧向空间</dd>
+      <dt>养护</dt><dd>每日补水，避开直射阳光和空调风口</dd>
+    </dl>
+    <small>花艺作品与价格为演示示例</small>
+  </dialog>
+</body>
+</html>

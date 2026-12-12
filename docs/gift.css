@@ -1,0 +1,66 @@
+/* 暖色纸张、细线与自然光，窄屏把花束放在花卡上方。 */
+:root {
+  --paper: #fdf8ef;
+  --ink: #472923;
+  --wine: #753642;
+  --serif: Georgia, "Times New Roman", "Songti SC", SimSun, serif;
+}
+* { box-sizing:border-box }
+body { margin:0; background:var(--paper); color:var(--ink); font:15px/1.65 "Microsoft YaHei",system-ui,sans-serif }
+button, input, textarea { color:inherit; font:inherit }
+button, a { cursor:pointer; background:none; border:0; padding:0; text-decoration:none; color:inherit }
+button:focus-visible, a:focus-visible { outline:3px solid #a84a57; outline-offset:4px }
+header { display:grid; grid-template-columns:1fr auto 1fr; height:88px; align-items:center; padding:0 5.4vw }
+.brand { justify-self:start; font:italic 40px/1 var(--serif); letter-spacing:-2px }
+nav, footer { display:flex; gap:3.5vw }
+nav button, [data-switch], footer button { min-height:44px; font-size:14px; letter-spacing:.1em }
+nav button:hover, [data-switch]:hover, footer button:hover { text-decoration:underline; text-underline-offset:6px }
+[data-switch] { justify-self:end }
+main { isolation:isolate; position:relative; min-height:max(590px,100svh - 88px); display:flex; align-items:center }
+.scene, main::after { position:absolute; inset:0; width:100%; height:100%; z-index:-1; object-fit:cover; object-position:50% 46% }
+main::after { content:""; background:linear-gradient(90deg,#fff2df8a, #ffefd640 32%,transparent 48%) }
+section { text-align:center; width:43%; padding:4vh 0 6vh }
+.sprig { width:clamp(72px,7vw,109px); display:block; margin:0 auto; color:var(--wine) }
+h1 { font:italic 400 clamp(84px,8.5vw,160px)/1.07 var(--serif); margin:8px 0 16px; letter-spacing:-.065em; padding-right:.065em }
+.title { font:400 clamp(25px,2.2vw,39px)/1.5 var(--serif); letter-spacing:.16em; padding-left:.55em; margin:0 }
+.details { margin:5.5vh 0 21px; font-size:15px; letter-spacing:.1em }
+.details span { border-left:1px solid #674f4299; margin-left:16px; padding-left:16px; font:18px/1 Georgia,serif }
+.primary { margin:auto; display:flex; align-items:center; justify-content:center; gap:14px; padding:16px 36px; background:var(--wine); color:white; letter-spacing:.12em; transition:background .2s }
+.primary:hover { background:#57232d }
+.more { margin-top:16px; font-size:14px; letter-spacing:.08em; border-bottom:1px solid #7f5a4488; padding:3px 0 }
+.more span { margin-left:3px }
+footer { display:none }
+dialog { width:min(470px,92vw); max-height:90dvh; padding:32px; color:var(--ink); background:var(--paper); border:0 }
+dialog::backdrop { background:#250d0a70 }
+.close { position:absolute; top:10px; right:10px; width:44px; height:44px; font-size:26px }
+h2 { font:normal 27px var(--serif); margin:0 0 22px }
+label, input, textarea, .sample, small { display:block; width:100% }
+input, textarea { margin-top:6px; border:1px solid #ccb6a5; background:#fffdf8; border-radius:0; padding:10px; resize:vertical; font-size:16px }
+.phrases { display:flex; gap:16px; margin:4px 0 12px }
+.phrases button { color:var(--wine); text-decoration:underline; text-underline-offset:4px; min-height:42px; font-size:14px }
+dialog .primary { width:100%; margin-top:24px }
+article { border:1px solid #d3ac99; padding:24px; background:#fffaf6; font:20px/1.7 var(--serif); overflow-wrap:anywhere }
+article em { font:italic 30px var(--serif); color:var(--wine) }
+#words { white-space:pre-wrap }
+#signature { text-align:right; margin:0 }
+small { margin-top:16px; text-align:center }
+@media(max-aspect-ratio: 6/5) {
+  main::after { background:linear-gradient(90deg,#fff4e4da,#fff0d998 37%,transparent 65%) }
+  section { width:51% }
+}
+@media(max-width:760px) {
+  header { height:68px; grid-template-columns:1fr auto }
+  .brand { font-size:31px }
+  nav { display:none }
+  main { display:block; min-height:0 }
+  .scene { position:relative; display:block; height:clamp(255px,43svh,460px); object-position:86% 45% }
+  main::after { display:none }
+  section { width:100%; padding:26px 0 28px }
+  .sprig { display:none }
+  h1 { font-size:clamp(64px,17vw,88px); margin:0 0 9px }
+  .title { font-size:23px }
+  .details { margin:22px 0 15px }
+  .primary { padding:14px 25px }
+  footer { display:flex; justify-content:center; border-top:1px solid #e4d5c8; gap:40px; padding:10px 0 }
+  dialog { padding:27px 20px }
+}
