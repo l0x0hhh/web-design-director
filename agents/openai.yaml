@@ -1,0 +1,4 @@
+interface:
+  display_name: "网页设计总指挥"
+  short_description: "引导用户明确页面目标和风格，设计新页面、改进现有界面并验证关键操作"
+  default_prompt: "用 $web-design-director 设计或改进这个页面，方向模糊时先用具体选项帮我想清楚，确认后再实现并检查宽窄屏效果。"
